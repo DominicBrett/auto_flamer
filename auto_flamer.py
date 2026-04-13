@@ -107,9 +107,10 @@ class AutoFlamer:
         if event.killer_champion is None:
             log.info("Killed by non-champion, skipping.")
             return
-        log.info("Killed by %s — waiting 2s for death screen...", event.killer_champion)
+        champion = self.game_monitor.resolve_champion_name(event.killer_champion) or event.killer_champion
+        log.info("Killed by %s (%s) — waiting 2s for death screen...", champion, event.killer_champion)
         self._sleep(2.0)
-        message = self.flame_generator.generate(event.killer_champion)
+        message = self.flame_generator.generate(champion)
         print(f"\n>>> FLAME >>> {message}\n")
         self.chat_sender.send_message(message)
 

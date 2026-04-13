@@ -93,6 +93,15 @@ class GameMonitor:
             ))
         return deaths
 
+    def resolve_champion_name(self, summoner_name: str) -> Optional[str]:
+        """Returns the champion name for a given summoner name, or None if not found."""
+        base = summoner_name.split("#")[0]
+        for player in self.fetch_players():
+            sn = player.get("summonerName", "")
+            if sn == summoner_name or sn == base or sn.split("#")[0] == base:
+                return player.get("championName") or None
+        return None
+
     def is_champion_name(self, name: str) -> bool:
         """Returns True if the name looks like a champion (not a minion/turret)."""
         if not name:
